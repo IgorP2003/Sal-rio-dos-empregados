@@ -1,0 +1,53 @@
+DROP DATABASE IF EXISTS empresa;
+CREATE DATABASE empresa;
+USE empresa;
+
+CREATE TABLE departamentos (
+  idDepto INT AUTO_INCREMENT PRIMARY KEY,
+  nomeDepto VARCHAR(50)
+);
+
+CREATE TABLE funcionarios (
+  idFunc INT AUTO_INCREMENT PRIMARY KEY,
+  nomeFunc VARCHAR(60),
+  salario DECIMAL(10,2),
+  idDepto INT,
+  FOREIGN KEY (idDepto) REFERENCES departamentos(idDepto)
+);
+
+INSERT INTO departamentos (nomeDepto) VALUES
+('RH'),
+('TI'),
+('Financeiro');
+
+INSERT INTO funcionarios (nomeFunc, salario, idDepto) VALUES
+('Ana', 3500, 1),
+('Carlos', 5000, 2),
+('Maria', 4800, 2),
+('João', 4200, 3);
+
+CREATE VIEW vw_funcionarios_ti AS SELECT
+  f.nomeFunc,
+  f.salario,
+  d.nomeDepto
+FROM
+   funcionarios AS f
+INNER JOIN
+   departamentos AS d
+ON
+   f.idDepto = d.idDepto
+WHERE
+   d.nomeDepto = 'TI';
+   
+SELECT * FROM vw_funcionarios_ti;
+   
+CREATE VIEW vw_funcionarios_salario_alto AS SELECT
+     nomeFunc,
+     salario
+FROM
+	 funcionarios
+WHERE
+     salario > 4000.00;
+     
+SELECT * FROM vw_funcionarios_salario_alto;
+  
